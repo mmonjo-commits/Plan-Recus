@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de estudio · Extraordinaria junio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4eddf;
+    --paper-2:#fbf6ec;
+    --card:#fbf7ee;
+    --ink:#211b14;
+    --ink-soft:#6f6557;
+    --ink-faint:#9a8f7d;
+    --line:#e4d9c4;
+    --line-soft:#ede4d3;
+    --vaf:#1d7a61;
+    --vaf-bg:#e6f1ec;
+    --est:#bd5c26;
+    --est-bg:#f6e9dd;
+    --mac:#3a4c9c;
+    --mac-bg:#e7e9f5;
+    --exam:#b22f27;
+    --exam-bg:#f7e2df;
+    --free:#b8881f;
+    --free-bg:#f6ecd2;
+    --rest:#8a8273;
+    --shadow:0 1px 2px rgba(60,45,20,.06), 0 8px 24px rgba(60,45,20,.05);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(120% 80% at 12% -8%, #f8f1e3 0%, transparent 55%),
+      radial-gradient(120% 90% at 100% 0%, #f1e8d6 0%, transparent 50%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Hanken Grotesk',system-ui,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:80px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:48px 0 18px}
+  .kicker{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-faint);font-weight:600;display:flex;gap:10px;align-items:center;
+  }
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+  h1{
+    font-family:'Fraunces',serif;font-weight:500;font-optical-sizing:auto;
+    font-size:clamp(2.6rem,7vw,4.4rem);line-height:.98;letter-spacing:-.02em;
+    margin:.32em 0 .15em;
+  }
+  h1 em{font-style:italic;color:var(--est)}
+  .sub{color:var(--ink-soft);font-size:1.04rem;max-width:60ch}
+  .sub b{color:var(--ink);font-weight:600}
+
+  /* ---------- STAT STRIP ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 8px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow);
+  }
+  .stat .n{font-family:'Fraunces',serif;font-size:2rem;font-weight:500;line-height:1}
+  .stat .l{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-top:6px;font-weight:600}
+  .progress-track{height:8px;background:var(--line-soft);border-radius:99px;margin-top:12px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--vaf),var(--est),var(--mac));border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0}
+
+  /* ---------- EXAM CHIPS ---------- */
+  .exams{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+  .exam-chip{
+    flex:1 1 240px;border-radius:14px;padding:14px 16px;border:1px solid var(--line);
+    background:var(--card);box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .exam-chip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+  .exam-chip.vaf::before{background:var(--vaf)} .exam-chip.est::before{background:var(--est)} .exam-chip.mac::before{background:var(--mac)}
+  .exam-chip .name{font-weight:700;font-size:.96rem}
+  .exam-chip .when{font-size:.82rem;color:var(--ink-soft);margin-top:2px}
+  .exam-chip .cd{font-family:'Fraunces',serif;font-size:1.05rem;margin-top:8px;color:var(--exam);font-weight:500}
+  .exam-chip .cd.done{color:var(--vaf)}
+
+  /* ---------- CONTROLS ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 8px}
+  .seg{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+  .seg button{
+    border:0;background:transparent;font-family:inherit;font-size:.8rem;font-weight:600;
+    color:var(--ink-soft);padding:7px 13px;border-radius:99px;cursor:pointer;transition:.2s;white-space:nowrap;
+  }
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper-2)}
+  .seg button[data-f="vaf"][aria-pressed="true"]{background:var(--vaf)}
+  .seg button[data-f="est"][aria-pressed="true"]{background:var(--est)}
+  .seg button[data-f="mac"][aria-pressed="true"]{background:var(--mac)}
+  .ghost{
+    margin-left:auto;border:1px solid var(--line);background:var(--card);font-family:inherit;
+    font-size:.8rem;font-weight:600;color:var(--ink-soft);padding:8px 14px;border-radius:99px;cursor:pointer;transition:.2s;
+  }
+  .ghost:hover{color:var(--ink);border-color:var(--ink-faint)}
+
+  /* ---------- WEEK HEADER ---------- */
+  .week{margin-top:38px}
+  .week-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .week-h h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.5rem;letter-spacing:-.01em}
+  .week-h span{font-size:.82rem;color:var(--ink-faint);font-weight:600;letter-spacing:.04em}
+
+  /* ---------- DAY CARD ---------- */
+  .day{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden;transition:.25s;
+  }
+  .day.is-hidden{display:none}
+  .day.today{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink), var(--shadow)}
+  .day.exam-day{border-color:var(--exam)}
+  .day.free-day{background:linear-gradient(120deg,var(--free-bg),var(--card))}
+  .day-head{
+    display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;user-select:none;
+  }
+  .date-badge{
+    flex-shrink:0;width:50px;text-align:center;border-right:1px solid var(--line);padding-right:14px;
+  }
+  .date-badge .d{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:500;line-height:1}
+  .date-badge .dow{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);font-weight:700;margin-top:2px}
+  .day-meta{flex:1;min-width:0}
+  .day-focus{font-weight:700;font-size:.98rem;line-height:1.25}
+  .day-note{font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+  .tag{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
+  .tag.short{background:#efe6d2;color:#977b2e}
+  .tag.exam{background:var(--exam-bg);color:var(--exam)}
+  .tag.free{background:var(--free-bg);color:var(--free)}
+  .tag.today{background:var(--ink);color:var(--paper-2)}
+  .day-prog{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:64px}
+  .day-prog .pct{font-size:.78rem;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .day-prog .pct.full{color:var(--vaf)}
+  .mini-track{width:60px;height:5px;background:var(--line-soft);border-radius:99px;overflow:hidden}
+  .mini-fill{height:100%;background:var(--ink);border-radius:99px;transition:width .3s}
+  .mini-fill.full{background:var(--vaf)}
+  .chev{flex-shrink:0;color:var(--ink-faint);transition:transform .25s;font-size:1.1rem}
+  .day.open .chev{transform:rotate(180deg)}
+
+  .day-body{display:none;padding:0 18px 8px}
+  .day.open .day-body{display:block;animation:slideIn .25s ease}
+  @keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  /* ---------- BLOCKS ---------- */
+  .block{
+    display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-top:1px solid var(--line-soft);
+  }
+  .block:first-child{border-top:0}
+  .chk{
+    flex-shrink:0;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;margin-top:1px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;background:var(--paper-2);transition:.18s;
+  }
+  .chk svg{width:13px;height:13px;opacity:0;transform:scale(.5);transition:.18s;stroke:#fff;stroke-width:3.4;fill:none}
+  .block.done .chk{background:var(--vaf);border-color:var(--vaf)}
+  .block.done .chk svg{opacity:1;transform:scale(1)}
+  .block-body{flex:1;min-width:0}
+  .block-time{font-size:.74rem;font-weight:700;color:var(--ink-faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .block-text{font-size:.92rem;line-height:1.45;margin-top:1px;transition:.18s}
+  .block-text b{font-weight:700}
+  .block.done .block-text{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--line)}
+  .subj-dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:6px;vertical-align:middle;flex-shrink:0}
+  .dot-vaf{background:var(--vaf)} .dot-est{background:var(--est)} .dot-mac{background:var(--mac)}
+
+  .info-row{display:flex;gap:12px;padding:9px 4px;border-top:1px solid var(--line-soft);align-items:center;color:var(--ink-soft);font-size:.84rem}
+  .info-row .ic{width:22px;text-align:center;flex-shrink:0;font-size:.9rem}
+  .info-row.exam-row{color:var(--exam);font-weight:700;font-size:.92rem;letter-spacing:.01em}
+  .info-row .it{font-variant-numeric:tabular-nums}
+  .info-time{font-size:.74rem;font-weight:700;color:var(--ink-faint);min-width:96px;flex-shrink:0}
+
+  .markall{
+    width:100%;border:1px dashed var(--line);background:transparent;font-family:inherit;font-size:.78rem;
+    font-weight:600;color:var(--ink-faint);padding:9px;border-radius:10px;cursor:pointer;margin:6px 0 12px;transition:.18s;
+  }
+  .markall:hover{border-color:var(--vaf);color:var(--vaf)}
+
+  .free-body{padding:22px 18px 26px;text-align:center}
+  .free-body .big{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500;color:var(--free)}
+  .free-body p{color:var(--ink-soft);font-size:.92rem;margin-top:4px}
+
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:.8rem;text-align:center}
+  .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:14px}
+  .legend span{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--ink-soft);font-weight:600}
+
+  @media(max-width:560px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat.wide{grid-column:1/-1}
+    .day-prog{min-width:auto}
+    .mini-track{width:46px}
+    .date-badge{width:42px;padding-right:10px}
+    .controls .seg{order:2}
+    .ghost{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Convocatoria extraordinaria · junio 2026</div>
+    <h1>Plan de estudio <em>Recus</em></h1>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="n" id="stDays">0</div>
+        <div class="l">Días completados</div>
+      </div>
+      <div class="stat">
+        <div class="n" id="stBlocks">0</div>
+        <div class="l">Bloques hechos</div>
+      </div>
+      <div class="stat wide">
+        <div class="n"><span id="stPct">0</span>%</div>
+        <div class="l">Progreso total</div>
+        <div class="progress-track"><div class="progress-fill" id="globalFill"></div></div>
+      </div>
+    </div>
+
+    <div class="exams" id="examChips"></div>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Filtrar por asignatura">
+      <button data-f="all" aria-pressed="true">Todo</button>
+      <button data-f="vaf" aria-pressed="false">Valoración</button>
+      <button data-f="est" aria-pressed="false">Estrategias</button>
+      <button data-f="mac" aria-pressed="false">Macro</button>
+    </div>
+    <button class="ghost" id="toggleAll">Expandir todo</button>
+    <button class="ghost" id="resetBtn">Reiniciar</button>
+  </div>
+
+  <main id="planRoot"></main>
+
+  <footer>
+    <div class="legend">
+      <span><i class="subj-dot dot-vaf"></i>Valoración de Activos</span>
+      <span><i class="subj-dot dot-est"></i>Estrategias Corporativas</span>
+      <span><i class="subj-dot dot-mac"></i>Macroeconomía</span>
+    </div>
+    Plan elaborado el 5 de junio de 2026 · El progreso se guarda en este navegador.
+  </footer>
+
+</div>
+
+<script>
+const SUBJ = {
+  vaf:{short:'Valoración', color:'var(--vaf)'},
+  est:{short:'Estrategias', color:'var(--est)'},
+  mac:{short:'Macro', color:'var(--mac)'}
+};
+
+const EXAMS = [
+  {s:'vaf', name:'Valoración de Activos', date:'2026-06-18', time:'15:00–17:00'},
+  {s:'est', name:'Estrategias Corporativas', date:'2026-06-22', time:'17:30–19:30'},
+  {s:'mac', name:'Macroeconomía', date:'2026-06-29', time:'12:00–14:00'}
+];
+
+// block helpers: study block = {t:time, s:subject, x:text}
+// info row     = {info:'comida'|'descanso'|'salida'|'cumple', t?, x:text}
+// exam row     = {exam:true, t:time, x:text}
+const M=['09:00–10:30','10:45–12:15','12:30–14:00'];
+const A=['15:30–17:00','17:15–18:45','19:00–20:00'];
+
+const DAYS = [
+/* W1 */
+{date:'2026-06-05', dow:'Vie', week:0, focus:'Valoración · T1 + T2 (renta fija)', note:'Hoy · hasta las 19:00, luego Segovia con Rocío (fiesta militar de Bonelli)', tag:'short', blocks:[
+  {t:M[0], s:'vaf', x:'<b>T1 Renta fija</b> — primera pasada: intuición y conceptos (bono, cupón, nominal, vencimiento).'},
+  {t:M[1], s:'vaf', x:'<b>T1</b> — valoración de bonos: precio, descuento de flujos, TIR.'},
+  {t:M[2], s:'vaf', x:'<b>T1</b> — ejercicios básicos de renta fija.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'vaf', x:'<b>T2 Riesgo en renta fija</b> — sensibilidad del precio, duración (Macaulay).'},
+  {t:'17:15–18:45', s:'vaf', x:'<b>T2</b> — duración modificada y convexidad + ejercicios.'},
+  {info:'salida', t:'~19:00', x:'Cierre. Salir hacia Segovia con Rocío.'}
+]},
+{date:'2026-06-06', dow:'Sáb', week:0, focus:'Valoración · T2 + T3', note:'Día corto · solo 10:00–14:00', tag:'short', blocks:[
+  {t:'10:00–11:30', s:'vaf', x:'<b>T2</b> — repaso + ejercicios de duración.'},
+  {t:'11:45–13:15', s:'vaf', x:'<b>T3 Forwards y futuros</b> — definición, posición larga/corta, liquidación.'},
+  {t:'13:15–14:00', s:'vaf', x:'<b>T3</b> — ejemplo numérico de un forward.'}
+]},
+{date:'2026-06-07', dow:'Dom', week:0, focus:'Valoración · T3', note:'Día corto · solo por la tarde, 17:00–20:00', tag:'short', blocks:[
+  {t:'17:00–18:30', s:'vaf', x:'<b>T3</b> — precio teórico del futuro, base, cobertura (hedging).'},
+  {t:'18:45–20:00', s:'vaf', x:'<b>T3</b> — ejercicios + repaso flash de T1–T3.'}
+]},
+/* W2 */
+{date:'2026-06-08', dow:'Lun', week:1, focus:'Valoración · T4 Opciones', note:null, blocks:[
+  {t:M[0], s:'vaf', x:'<b>T4 Opciones</b> — call/put, comprador vs vendedor, prima.'},
+  {t:M[1], s:'vaf', x:'<b>T4</b> — posiciones y diagramas de pago (payoff).'},
+  {t:M[2], s:'vaf', x:'<b>T4</b> — liquidación por entrega vs por diferencia + ejercicios.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'vaf', x:'<b>T4</b> — prima con probabilidades neutrales al riesgo (ejemplo PDF, M0=20).'},
+  {t:A[1], s:'vaf', x:'<b>T4</b> — repetir el ejemplo (MS=24, MB=18) hasta que salga sin mirar.'},
+  {t:A[2], s:'vaf', x:'Repaso activo del día en papel, sin apuntes.'}
+]},
+{date:'2026-06-09', dow:'Mar', week:1, focus:'Valoración · T4 (griegas, swaps)', note:null, blocks:[
+  {t:M[0], s:'vaf', x:'<b>T4</b> — las griegas: Delta (significado e interpretación).'},
+  {t:M[1], s:'vaf', x:'<b>T4</b> — Vega y Theta + interpretación.'},
+  {t:M[2], s:'vaf', x:'<b>T4</b> — CFDs y Warrants.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'vaf', x:'<b>T4 Swaps</b> — divisas vs tipos, intermediario financiero, fases de liquidación.'},
+  {t:A[1], s:'vaf', x:'<b>T4</b> — ejercicios de swaps (ABC/XYZ, Alfa/Beta) enteros.'},
+  {t:A[2], s:'vaf', x:'Flashcards: griegas, swaps, CFDs vs warrants.'}
+]},
+{date:'2026-06-10', dow:'Mié', week:1, focus:'Valoración · T5 + T6', note:null, blocks:[
+  {t:M[0], s:'vaf', x:'<b>T5</b> — primera pasada al tema.'},
+  {t:M[1], s:'vaf', x:'<b>T5</b> — conceptos clave + ejercicios.'},
+  {t:M[2], s:'vaf', x:'<b>T6</b> — primera pasada al tema.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'vaf', x:'<b>T6</b> — conceptos clave + ejercicios.'},
+  {t:A[1], s:'vaf', x:'Repaso T1 + T2 con ejercicios.'},
+  {t:A[2], s:'vaf', x:'Mapa-resumen de fórmulas en una hoja.'}
+]},
+{date:'2026-06-11', dow:'Jue', week:1, focus:'Valoración · práctica intensiva', note:null, blocks:[
+  {t:M[0], s:'vaf', x:'Ejercicios mixtos T3 + T4 (comparar forward vs opción).'},
+  {t:M[1], s:'vaf', x:'Ejercicios T4 (prima neutral al riesgo + griegas).'},
+  {t:M[2], s:'vaf', x:'Simulacro parcial cronometrado.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'vaf', x:'Corregir simulacro, anotar los fallos.'},
+  {t:A[1], s:'vaf', x:'Repaso de fallos + T5/T6.'},
+  {t:A[2], s:'vaf', x:'Flashcards generales.'}
+]},
+{date:'2026-06-12', dow:'Vie', week:1, focus:'Valoración (simulacro) + arranque Estrategias', note:null, blocks:[
+  {t:M[0], s:'vaf', x:'Simulacro completo tipo examen (parte 1).'},
+  {t:M[1], s:'vaf', x:'Simulacro completo (parte 2) + corrección.'},
+  {t:M[2], s:'vaf', x:'Hoja de fórmulas definitiva + repaso de fallos.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'est', x:'<b>EST · T1</b> — primera lectura: 4 direcciones, Ansoff, 4 sinergias, 3 estrategias de abandono.'},
+  {t:A[1], s:'est', x:'<b>EST · T2</b> — Palich (U invertida), papel OC (Pla-Con-Pro), 4 de Goold, 3 pruebas de Porter.'},
+  {t:A[2], s:'est', x:'<b>EST · T2</b> — UEN/Abell, modelos de dirección y de grupos + esquema de T1 y T2.'}
+]},
+{date:'2026-06-13', dow:'Sáb', week:1, focus:'¡Cumpleaños! Día libre 🎂', note:'Sin estudio. Disfruta el día.', tag:'free', free:true, blocks:[]},
+/* W3 */
+{date:'2026-06-14', dow:'Dom', week:2, focus:'Estrategias · T3 + T4', note:null, blocks:[
+  {t:M[0], s:'est', x:'<b>T3</b> — interno vs externo, F&A, OPA (regla 30%), tipos de adquisiciones.'},
+  {t:M[1], s:'est', x:'<b>T3</b> — 4 fases F&A, LBO/MBO/due diligence/goodwill/Hubris, Pitt y Koufopoulos + esquema.'},
+  {t:M[2], s:'est', x:'<b>T4 Cooperación</b> — 6 características, ventajas/inconvenientes (Caballo de Troya), tabla Strategor.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'est', x:'<b>T4</b> — tipología 5 criterios, contractuales (CFLSSC), accionariales y redes, gestión.'},
+  {t:A[1], s:'est', x:'<b>T4</b> — repaso activo en papel + esquema.'},
+  {t:A[2], s:'est', x:'Listas memorísticas T3 + T4 sin mirar.'}
+]},
+{date:'2026-06-15', dow:'Lun', week:2, focus:'Estrategias · T5 + T6', note:null, blocks:[
+  {t:M[0], s:'est', x:'<b>T5 Internacionalización</b> — multinacional, industrias globales vs multipaís, matriz Solberg.'},
+  {t:M[1], s:'est', x:'<b>T5</b> — 4 estrategias internacionales (Intel/Unilever/Dior/Nestlé), 3 modos de entrada, dirección multinacional.'},
+  {t:M[2], s:'est', x:'<b>T6 Implantación</b> — 3 criterios (Adecuación/Factibilidad/Aceptabilidad), matriz Formulación×Implantación, 7-S de McKinsey.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'est', x:'<b>T6</b> — estructuras (Simple/U-form/M-form/Matricial), Schwartz y Davis, CMI (4 perspectivas).'},
+  {t:A[1], s:'est', x:'Repaso activo T5 + T6 sin mirar + esquema.'},
+  {t:A[2], s:'est', x:'Listas memorísticas panorámicas de los 6 temas.'}
+]},
+{date:'2026-06-16', dow:'Mar', week:2, focus:'Valoración · repaso intensivo + simulacro', note:null, blocks:[
+  {t:M[0], s:'vaf', x:'Repaso intensivo de puntos críticos T1–T4.'},
+  {t:M[1], s:'vaf', x:'Ejercicios cronometrados (forward vs opción, prima neutral al riesgo, griegas).'},
+  {t:M[2], s:'vaf', x:'Simulacro completo tipo examen (parte 1).'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'vaf', x:'Simulacro completo (parte 2) + corrección detallada.'},
+  {t:A[1], s:'vaf', x:'Repaso T5 + T6 + ejercicios.'},
+  {t:A[2], s:'vaf', x:'Hoja de fórmulas y tablas (neutral al riesgo, swap, griegas, duración).'}
+]},
+{date:'2026-06-17', dow:'Mié', week:2, focus:'Víspera Valoración', note:'Mañana: examen de Valoración a las 15:00', blocks:[
+  {t:M[0], s:'vaf', x:'Simulacro corto + repaso de los 5 fallos típicos.'},
+  {t:M[1], s:'vaf', x:'Repaso T1 + T2 + T3 sin apuntes.'},
+  {t:M[2], s:'vaf', x:'Repaso T4 (opciones, prima neutral, griegas, swaps) sin apuntes.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'vaf', x:'Hoja de fórmulas en una página + errores típicos.'},
+  {t:A[1], s:'vaf', x:'Repaso T5 + T6 + simulacro mental (una pregunta por tema).'},
+  {t:A[2], s:'vaf', x:'Cierre: material listo (DNI, calculadora, formulario). A la cama temprano.'}
+]},
+{date:'2026-06-18', dow:'Jue', week:2, focus:'EXAMEN · Valoración de Activos', note:'15:00–17:00', tag:'exam', exam:'vaf', blocks:[
+  {t:'08:30–09:00', s:'vaf', x:'Desayuno + escribir el índice de los temas sin mirar.'},
+  {t:'09:00–10:00', s:'vaf', x:'Repaso flash de fórmulas y tablas (neutral al riesgo, swap, griegas, duración).'},
+  {t:'10:15–11:15', s:'vaf', x:'Repaso intensivo de T4.'},
+  {t:'11:30–12:30', s:'vaf', x:'Simulacro mental: una pregunta de cada tema en voz alta.'},
+  {info:'comida', t:'12:30–13:30', x:'Comida ligera + descompresión. Cero apuntes.'},
+  {info:'salida', t:'13:30–14:30', x:'Caminar, hidratarse, salir hacia el aula con margen.'},
+  {exam:true, t:'15:00–17:00', x:'EXAMEN VALORACIÓN DE ACTIVOS'},
+  {info:'descanso', t:'17:00–19:00', x:'Descanso real post-examen. No abrir apuntes.'},
+  {t:'20:00–21:30', s:'est', x:'<b>EST</b> — repaso activo suave de las listas de T1 y T2 para arrancar la recta final.'}
+]},
+{date:'2026-06-19', dow:'Vie', week:2, focus:'Estrategias · T1 + T2 + T3 (recall)', note:null, blocks:[
+  {t:M[0], s:'est', x:'<b>T1</b> repaso activo: 4 direcciones, Ansoff, 4 sinergias, 3 de abandono.'},
+  {t:M[1], s:'est', x:'<b>T2</b> repaso activo: Palich, OC (Pla-Con-Pro), 4 de Goold, 3 pruebas de Porter.'},
+  {t:M[2], s:'est', x:'<b>T2</b> — UEN/Abell, modelos de dirección y de grupos.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'est', x:'<b>T3</b> repaso activo: fusiones, OPA 30%, tipos de adquisiciones.'},
+  {t:A[1], s:'est', x:'<b>T3</b> — 4 fases F&A, LBO/MBO/Hubris, Pitt y Koufopoulos.'},
+  {t:A[2], s:'est', x:'Listas memorísticas en papel (T1–T3).'}
+]},
+{date:'2026-06-20', dow:'Sáb', week:2, focus:'Estrategias · T4 + T5 + T6', note:null, blocks:[
+  {t:M[0], s:'est', x:'<b>T4 Cooperación</b> — 6 características, ventajas/inconvenientes (Caballo de Troya).'},
+  {t:M[1], s:'est', x:'<b>T4</b> — tabla Strategor, tipología 5 criterios, contractuales (CFLSSC).'},
+  {t:M[2], s:'est', x:'<b>T5 Internacionalización</b> — multinacional, global vs multipaís, matriz Solberg.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'est', x:'<b>T5</b> — 4 estrategias internacionales (Intel/Unilever/Dior/Nestlé), 3 modos de entrada.'},
+  {t:A[1], s:'est', x:'<b>T6 Implantación</b> — 3 criterios (AFA), 7-S de McKinsey, estructuras (Simple/U/M/Matricial).'},
+  {t:A[2], s:'est', x:'<b>T6</b> — Schwartz y Davis, Cuadro de Mando Integral (4 perspectivas) + esquema.'}
+]},
+{date:'2026-06-21', dow:'Dom', week:2, focus:'Víspera Estrategias', note:'Mañana: examen de Estrategias a las 17:30', blocks:[
+  {t:M[0], s:'est', x:'Simulacro mental T1 + T2 (listas completas).'},
+  {t:M[1], s:'est', x:'Simulacro mental T3 + T4.'},
+  {t:M[2], s:'est', x:'Simulacro mental T5 + T6.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'est', x:'Esquema panorámico de los 6 temas en palabras clave.'},
+  {t:A[1], s:'est', x:'Repaso de las listas memorísticas más flojas.'},
+  {t:A[2], s:'est', x:'Flashcards finales. Material listo. A la cama temprano.'}
+]},
+/* W4 */
+{date:'2026-06-22', dow:'Lun', week:3, focus:'EXAMEN · Estrategias Corporativas', note:'17:30–19:30', tag:'exam', exam:'est', blocks:[
+  {t:M[0], s:'est', x:'Simulacro mental T1 + T2 + T3.'},
+  {t:M[1], s:'est', x:'Simulacro mental T4 + T5 + T6.'},
+  {t:M[2], s:'est', x:'Esquema panorámico en una hoja: los 6 temas.'},
+  {info:'comida', t:'13:30–14:30', x:'Comida + descompresión'},
+  {t:'14:30–16:00', s:'est', x:'Listas memorísticas finales en voz alta.'},
+  {info:'salida', t:'16:00–16:45', x:'Cierre. Caminar, hidratarse, salir hacia el aula con margen.'},
+  {exam:true, t:'17:30–19:30', x:'EXAMEN ESTRATEGIAS CORPORATIVAS'},
+  {info:'descanso', t:'19:30–20:30', x:'Cena + descompresión post-examen.'},
+  {t:'20:30–21:30', s:'mac', x:'<b>MAC · T1</b> — lectura tranquila de arranque.'}
+]},
+{date:'2026-06-23', dow:'Mar', week:3, focus:'Macro · T1 + T2', note:null, blocks:[
+  {t:M[0], s:'mac', x:'<b>T1</b> — primera pasada completa: conceptos clave.'},
+  {t:M[1], s:'mac', x:'<b>T1</b> — ejercicios y aplicaciones.'},
+  {t:M[2], s:'mac', x:'<b>T2</b> — primera pasada completa: conceptos clave.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'mac', x:'<b>T2</b> — ejercicios y aplicaciones.'},
+  {t:A[1], s:'mac', x:'Repaso activo T1 + T2 en papel.'},
+  {t:A[2], s:'mac', x:'Esquema-resumen de T1 y T2 en una hoja.'}
+]},
+{date:'2026-06-24', dow:'Mié', week:3, focus:'Macro · T3 (paro y ciclo)', note:null, blocks:[
+  {t:M[0], s:'mac', x:'<b>T3</b> — NAIRU y tasa natural de paro (teoría).'},
+  {t:M[1], s:'mac', x:'<b>T3</b> — Curva de Phillips (corto vs largo plazo).'},
+  {t:M[2], s:'mac', x:'<b>T3</b> — Ley de Okun + tabla del ciclo.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'mac', x:'<b>T3</b> — ejercicios: Phillips y Okun.'},
+  {t:A[1], s:'mac', x:'<b>T3</b> — más ejercicios + casos.'},
+  {t:A[2], s:'mac', x:'<b>T3</b> — esquema-resumen en una hoja.'}
+]},
+{date:'2026-06-25', dow:'Jue', week:3, focus:'Macro · T4 (IS-LM-PC)', note:null, blocks:[
+  {t:M[0], s:'mac', x:'<b>T4</b> — tipos de interés: real / nominal / de endeudamiento.'},
+  {t:M[1], s:'mac', x:'<b>T4</b> — modelo IS-LM-PC (construcción).'},
+  {t:M[2], s:'mac', x:'<b>T4</b> — IS-LM-PC: desplazamientos y equilibrio.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'mac', x:'<b>T4</b> — Regla de Taylor (fórmula + ejercicios).'},
+  {t:A[1], s:'mac', x:'<b>T4</b> — trampa de liquidez.'},
+  {t:A[2], s:'mac', x:'<b>T4</b> — esquema-resumen + flashcards.'}
+]},
+{date:'2026-06-26', dow:'Vie', week:3, focus:'Macro · fórmulas y casos', note:null, blocks:[
+  {t:M[0], s:'mac', x:'Fórmulas clave: CLU, Phillips, Taylor, Okun.'},
+  {t:M[1], s:'mac', x:'Ejercicios variados de IS-LM-PC.'},
+  {t:M[2], s:'mac', x:'Caso España 2000–2008.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'mac', x:'Caso España 2009–2021.'},
+  {t:A[1], s:'mac', x:'Ejercicios mixtos de los 4 temas (T1–T4).'},
+  {t:A[2], s:'mac', x:'Repaso de fallos.'}
+]},
+{date:'2026-06-27', dow:'Sáb', week:3, focus:'Macro · simulacro completo', note:null, blocks:[
+  {t:M[0], s:'mac', x:'Simulacro completo (parte 1).'},
+  {t:M[1], s:'mac', x:'Simulacro completo (parte 2).'},
+  {t:M[2], s:'mac', x:'Corrección + anotar los fallos.'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'mac', x:'Repaso temático de los puntos más flojos.'},
+  {t:A[1], s:'mac', x:'Repaso T1 + T2 sin apuntes.'},
+  {t:A[2], s:'mac', x:'Repaso T3 + T4 sin apuntes.'}
+]},
+{date:'2026-06-28', dow:'Dom', week:3, focus:'Víspera Macro', note:'Mañana: examen de Macro a las 12:00', blocks:[
+  {t:M[0], s:'mac', x:'Repaso intensivo T1 + T2.'},
+  {t:M[1], s:'mac', x:'Repaso intensivo T3 (NAIRU, Phillips, Okun).'},
+  {t:M[2], s:'mac', x:'Repaso intensivo T4 (IS-LM-PC, Taylor, trampa de liquidez).'},
+  {info:'comida', t:'14:00–15:30', x:'Comida + descanso'},
+  {t:A[0], s:'mac', x:'Casos España + simulacro corto final.'},
+  {t:A[1], s:'mac', x:'Hoja de fórmulas en una página.'},
+  {t:A[2], s:'mac', x:'Flashcards finales. Material listo. A la cama temprano.'}
+]},
+{date:'2026-06-29', dow:'Lun', week:3, focus:'EXAMEN · Macroeconomía', note:'12:00–14:00 · último examen', tag:'exam', exam:'mac', blocks:[
+  {t:'08:00–08:30', s:'mac', x:'Desayuno + índice de los 4 temas sin mirar.'},
+  {t:'08:30–09:45', s:'mac', x:'Repaso flash de fórmulas (CLU, Phillips, Taylor, Okun).'},
+  {t:'10:00–11:00', s:'mac', x:'Repaso T1–T4, puntos críticos.'},
+  {info:'salida', t:'11:00–11:30', x:'Cierre. Caminar, hidratarse, salir hacia el aula con margen.'},
+  {exam:true, t:'12:00–14:00', x:'EXAMEN MACROECONOMÍA'},
+  {info:'cumple', t:'14:00', x:'¡Fin de exámenes! 🎉'}
+]}
+];
+
+const WEEK_LABELS = [
+  {h:'Semana 1', r:'5 – 7 junio'},
+  {h:'Semana 2', r:'8 – 13 junio'},
+  {h:'Semana 3', r:'14 – 21 junio'},
+  {h:'Semana 4', r:'22 – 29 junio'}
+];
+
+const STORE_KEY = 'plan-extraordinaria-junio-2026-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ state = {}; }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+
+const todayISO = new Date().toISOString().slice(0,10);
+const CHECK_SVG = '<svg viewBox="0 0 24 24"><polyline points="5 13 10 18 20 6"/></svg>';
+
+function studyCount(day){ return day.blocks.filter(b=>b.s).length; }
+function doneCount(day,di){ return day.blocks.filter((b,bi)=>b.s && state[di+'-'+bi]).length; }
+
+function render(){
+  const root = document.getElementById('planRoot');
+  root.innerHTML = '';
+  let curWeek = -1, weekEl = null;
+
+  DAYS.forEach((day,di)=>{
+    if(day.week !== curWeek){
+      curWeek = day.week;
+      const w = document.createElement('section');
+      w.className = 'week';
+      const lbl = WEEK_LABELS[curWeek] || {h:'',r:''};
+      w.innerHTML = `<div class="week-h"><h2>${lbl.h}</h2><span>${lbl.r}</span></div>`;
+      root.appendChild(w);
+      weekEl = w;
+    }
+
+    const total = studyCount(day);
+    const done = doneCount(day,di);
+    const pct = total ? Math.round(done/total*100) : 0;
+    const isToday = day.date === todayISO;
+
+    const card = document.createElement('article');
+    card.className = 'day';
+    card.dataset.di = di;
+    card.dataset.subjects = [...new Set(day.blocks.filter(b=>b.s).map(b=>b.s))].join(' ');
+    if(day.free) card.classList.add('free-day');
+    if(day.exam) card.classList.add('exam-day');
+    if(isToday){ card.classList.add('today','open'); }
+
+    const d = parseInt(day.date.slice(8,10),10);
+    let tagHtml = '';
+    if(isToday) tagHtml = '<span class="tag today">Hoy</span>';
+    else if(day.tag==='exam') tagHtml = '<span class="tag exam">Examen</span>';
+    else if(day.tag==='free') tagHtml = '<span class="tag free">Libre</span>';
+    else if(day.tag==='short') tagHtml = '<span class="tag short">Día corto</span>';
+
+    const fullClass = (total && done===total) ? ' full' : '';
+    const progHtml = day.free ? '' :
+      `<div class="day-prog">
+         <div class="pct${fullClass}">${total?done+'/'+total:'—'}</div>
+         <div class="mini-track"><div class="mini-fill${fullClass}" style="width:${pct}%"></div></div>
+       </div>`;
+
+    card.innerHTML = `
+      <div class="day-head">
+        <div class="date-badge"><div class="d">${d}</div><div class="dow">${day.dow}</div></div>
+        <div class="day-meta">
+          <div class="day-focus">${day.focus}${tagHtml}</div>
+          ${day.note?`<div class="day-note">${day.note}</div>`:''}
+        </div>
+        ${progHtml}
+        ${day.free?'':'<div class="chev">▾</div>'}
+      </div>`;
+
+    if(day.free){
+      const body = document.createElement('div');
+      body.className = 'free-body';
+      body.innerHTML = `<div class="big">🎂 ¡Feliz cumpleaños!</div><p>Día libre. Cero estudio — toca celebrar.</p>`;
+      card.appendChild(body);
+      weekEl.appendChild(card);
+      return;
+    }
+
+    const body = document.createElement('div');
+    body.className = 'day-body';
+
+    day.blocks.forEach((b,bi)=>{
+      if(b.s){
+        const key = di+'-'+bi;
+        const isDone = !!state[key];
+        const row = document.createElement('div');
+        row.className = 'block'+(isDone?' done':'');
+        row.dataset.subj = b.s;
+        row.innerHTML = `
+          <div class="chk" data-key="${key}" role="checkbox" aria-checked="${isDone}" tabindex="0">${CHECK_SVG}</div>
+          <div class="block-body">
+            <div class="block-time">${b.t}</div>
+            <div class="block-text"><span class="subj-dot dot-${b.s}"></span>${b.x}</div>
+          </div>`;
+        body.appendChild(row);
+      } else if(b.exam){
+        const row = document.createElement('div');
+        row.className = 'info-row exam-row';
+        row.innerHTML = `<span class="info-time">${b.t}</span><span class="it">🎯 ${b.x}</span>`;
+        body.appendChild(row);
+      } else {
+        const icons = {comida:'🍽️', descanso:'☕', salida:'🚶', cumple:'🎉'};
+        const row = document.createElement('div');
+        row.className = 'info-row';
+        row.innerHTML = `<span class="info-time">${b.t||''}</span><span class="ic">${icons[b.info]||'•'}</span><span class="it">${b.x}</span>`;
+        body.appendChild(row);
+      }
+    });
+
+    if(total){
+      const allDone = done===total;
+      const mark = document.createElement('button');
+      mark.className = 'markall';
+      mark.textContent = allDone ? 'Desmarcar el día' : 'Marcar todo el día como cumplido';
+      mark.onclick = ()=>{
+        day.blocks.forEach((b,bi)=>{ if(b.s){ if(allDone) delete state[di+'-'+bi]; else state[di+'-'+bi]=true; }});
+        save(); render(); updateStats();
+      };
+      body.appendChild(mark);
+    }
+
+    card.appendChild(body);
+    weekEl.appendChild(card);
+  });
+
+  bindToggles();
+  applyFilter();
+  updateStats();
+}
+
+function bindToggles(){
+  document.querySelectorAll('.day-head').forEach(h=>{
+    h.addEventListener('click',e=>{
+      if(e.target.closest('.chk')) return;
+      h.parentElement.classList.toggle('open');
+    });
+  });
+  document.querySelectorAll('.chk').forEach(c=>{
+    const toggle=()=>{
+      const k=c.dataset.key;
+      if(state[k]) delete state[k]; else state[k]=true;
+      save(); render(); updateStats();
+    };
+    c.addEventListener('click',e=>{e.stopPropagation();toggle();});
+    c.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}});
+  });
+}
+
+let activeFilter='all';
+function applyFilter(){
+  document.querySelectorAll('.day').forEach(card=>{
+    if(activeFilter==='all'){ card.classList.remove('is-hidden'); return; }
+    const subs=(card.dataset.subjects||'');
+    if(subs.split(' ').includes(activeFilter)) card.classList.remove('is-hidden');
+    else card.classList.add('is-hidden');
+  });
+  document.querySelectorAll('.week').forEach(w=>{
+    const anyVisible=[...w.querySelectorAll('.day')].some(d=>!d.classList.contains('is-hidden'));
+    w.style.display = anyVisible ? '' : 'none';
+  });
+}
+
+function updateStats(){
+  let totalBlocks=0, doneBlocks=0, fullDays=0, plannedDays=0;
+  DAYS.forEach((day,di)=>{
+    const t=studyCount(day); if(t===0) return;
+    plannedDays++;
+    const dn=doneCount(day,di);
+    totalBlocks+=t; doneBlocks+=dn;
+    if(dn===t) fullDays++;
+  });
+  const pct = totalBlocks ? Math.round(doneBlocks/totalBlocks*100) : 0;
+  document.getElementById('stDays').textContent = fullDays;
+  document.getElementById('stBlocks').textContent = doneBlocks;
+  document.getElementById('stPct').textContent = pct;
+  document.getElementById('globalFill').style.width = pct+'%';
+}
+
+function renderExamChips(){
+  const wrap=document.getElementById('examChips');
+  const now=new Date(); now.setHours(0,0,0,0);
+  wrap.innerHTML = EXAMS.map(ex=>{
+    const exd=new Date(ex.date+'T00:00:00');
+    const diff=Math.round((exd-now)/86400000);
+    let cd, cls='';
+    if(diff>1) cd=`Faltan ${diff} días`;
+    else if(diff===1) cd='Mañana';
+    else if(diff===0) cd='¡Es hoy!';
+    else { cd='Hecho ✓'; cls='done'; }
+    const dd=exd.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+    return `<div class="exam-chip ${ex.s}">
+      <div class="name">${ex.name}</div>
+      <div class="when">${dd} · ${ex.time}</div>
+      <div class="cd ${cls}">${cd}</div>
+    </div>`;
+  }).join('');
+}
+
+document.querySelectorAll('.seg button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    activeFilter=b.dataset.f;
+    applyFilter();
+  });
+});
+
+const toggleAllBtn=document.getElementById('toggleAll');
+let allOpen=false;
+toggleAllBtn.addEventListener('click',()=>{
+  allOpen=!allOpen;
+  document.querySelectorAll('.day').forEach(d=>{ if(!d.classList.contains('free-day')) d.classList.toggle('open',allOpen); });
+  toggleAllBtn.textContent = allOpen ? 'Colapsar todo' : 'Expandir todo';
+});
+
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(confirm('¿Borrar todo el progreso marcado? Esta acción no se puede deshacer.')){
+    state={}; save(); render();
+  }
+});
+
+renderExamChips();
+render();
+
+// scroll to today on load
+window.addEventListener('load',()=>{
+  const t=document.querySelector('.day.today');
+  if(t) setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'center'}),400);
+});
+</script>
+</body>
+</html>
