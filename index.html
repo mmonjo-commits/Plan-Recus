@@ -45,7 +45,7 @@
     padding-bottom:80px;
   }
   .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-
+ 
   /* ---------- HERO ---------- */
   header.hero{padding:48px 0 18px}
   .kicker{
@@ -61,7 +61,7 @@
   h1 em{font-style:italic;color:var(--est)}
   .sub{color:var(--ink-soft);font-size:1.04rem;max-width:60ch}
   .sub b{color:var(--ink);font-weight:600}
-
+ 
   /* ---------- STAT STRIP ---------- */
   .stats{
     display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 8px;
@@ -74,7 +74,7 @@
   .stat .l{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-top:6px;font-weight:600}
   .progress-track{height:8px;background:var(--line-soft);border-radius:99px;margin-top:12px;overflow:hidden}
   .progress-fill{height:100%;background:linear-gradient(90deg,var(--vaf),var(--est),var(--mac));border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0}
-
+ 
   /* ---------- EXAM CHIPS ---------- */
   .exams{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
   .exam-chip{
@@ -104,7 +104,7 @@
   .cd-state.live{color:var(--exam)} .cd-state.fin{color:var(--vaf)}
   .cd-state .blip{width:11px;height:11px;border-radius:99px;background:var(--exam);animation:blip 1s ease-in-out infinite}
   @keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
-
+ 
   /* ---------- CONTROLS ---------- */
   .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 8px}
   .seg{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
@@ -121,13 +121,13 @@
     font-size:.8rem;font-weight:600;color:var(--ink-soft);padding:8px 14px;border-radius:99px;cursor:pointer;transition:.2s;
   }
   .ghost:hover{color:var(--ink);border-color:var(--ink-faint)}
-
+ 
   /* ---------- WEEK HEADER ---------- */
   .week{margin-top:38px}
   .week-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
   .week-h h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.5rem;letter-spacing:-.01em}
   .week-h span{font-size:.82rem;color:var(--ink-faint);font-weight:600;letter-spacing:.04em}
-
+ 
   /* ---------- DAY CARD ---------- */
   .day{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -161,11 +161,11 @@
   .mini-fill.full{background:var(--vaf)}
   .chev{flex-shrink:0;color:var(--ink-faint);transition:transform .25s;font-size:1.1rem}
   .day.open .chev{transform:rotate(180deg)}
-
+ 
   .day-body{display:none;padding:0 18px 8px}
   .day.open .day-body{display:block;animation:slideIn .25s ease}
   @keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-
+ 
   /* ---------- BLOCKS ---------- */
   .block{
     display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-top:1px solid var(--line-soft);
@@ -185,7 +185,7 @@
   .block.done .block-text{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--line)}
   .subj-dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:6px;vertical-align:middle;flex-shrink:0}
   .dot-vaf{background:var(--vaf)} .dot-est{background:var(--est)} .dot-mac{background:var(--mac)}
-
+ 
   .info-row{display:flex;gap:12px;padding:9px 4px;border-top:1px solid var(--line-soft);align-items:center;color:var(--ink-soft);font-size:.84rem}
   .info-row .ic{width:22px;text-align:center;flex-shrink:0;font-size:.9rem}
   .info-row.exam-row{color:var(--exam);font-weight:700;font-size:.92rem;letter-spacing:.01em}
@@ -194,21 +194,21 @@
   .info-row.routine-row{color:var(--ink-faint);font-size:.8rem;opacity:.85}
   .info-row .it{font-variant-numeric:tabular-nums}
   .info-time{font-size:.74rem;font-weight:700;color:var(--ink-faint);min-width:96px;flex-shrink:0}
-
+ 
   .markall{
     width:100%;border:1px dashed var(--line);background:transparent;font-family:inherit;font-size:.78rem;
     font-weight:600;color:var(--ink-faint);padding:9px;border-radius:10px;cursor:pointer;margin:6px 0 12px;transition:.18s;
   }
   .markall:hover{border-color:var(--vaf);color:var(--vaf)}
-
+ 
   .free-body{padding:22px 18px 26px;text-align:center}
   .free-body .big{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500;color:var(--free)}
   .free-body p{color:var(--ink-soft);font-size:.92rem;margin-top:4px}
-
+ 
   footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:.8rem;text-align:center}
   .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:14px}
   .legend span{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--ink-soft);font-weight:600}
-
+ 
   @media(max-width:560px){
     .stats{grid-template-columns:1fr 1fr}
     .stat.wide{grid-column:1/-1}
@@ -222,11 +222,11 @@
 </head>
 <body>
 <div class="wrap">
-
+ 
   <header class="hero">
     <div class="kicker">Convocatoria extraordinaria · junio 2026</div>
     <h1>Plan de estudio <em>Recus</em></h1>
-
+ 
     <div class="stats">
       <div class="stat">
         <div class="n" id="stDays">0</div>
@@ -242,10 +242,10 @@
         <div class="progress-track"><div class="progress-fill" id="globalFill"></div></div>
       </div>
     </div>
-
+ 
     <div class="exams" id="examChips"></div>
   </header>
-
+ 
   <div class="controls">
     <div class="seg" role="group" aria-label="Filtrar por asignatura">
       <button data-f="all" aria-pressed="true">Todo</button>
@@ -256,9 +256,9 @@
     <button class="ghost" id="toggleAll">Expandir todo</button>
     <button class="ghost" id="resetBtn">Reiniciar</button>
   </div>
-
+ 
   <main id="planRoot"></main>
-
+ 
   <footer>
     <div class="legend">
       <span><i class="subj-dot dot-vaf"></i>Valoración de Activos</span>
@@ -267,28 +267,28 @@
     </div>
     Plan elaborado el 5 de junio de 2026 · El progreso se guarda en este navegador.
   </footer>
-
+ 
 </div>
-
+ 
 <script>
 const SUBJ = {
   vaf:{short:'Valoración', color:'var(--vaf)'},
   est:{short:'Estrategias', color:'var(--est)'},
   mac:{short:'Macro', color:'var(--mac)'}
 };
-
+ 
 const EXAMS = [
   {s:'vaf', name:'Valoración de Activos', date:'2026-06-18', start:'2026-06-18T15:00:00', end:'2026-06-18T17:00:00', time:'15:00–17:00'},
   {s:'est', name:'Estrategias Corporativas', date:'2026-06-22', start:'2026-06-22T17:30:00', end:'2026-06-22T19:30:00', time:'17:30–19:30'},
   {s:'mac', name:'Macroeconomía', date:'2026-06-29', start:'2026-06-29T12:00:00', end:'2026-06-29T14:00:00', time:'12:00–14:00'}
 ];
-
+ 
 // block helpers: study block = {t:time, s:subject, x:text}
 // info row     = {info:'comida'|'descanso'|'salida'|'cumple', t?, x:text}
 // exam row     = {exam:true, t:time, x:text}
 const M=['08:30–10:00','10:15–11:45','12:00–13:30'];
 const A=['15:30–17:00','17:15–18:45','19:00–20:00'];
-
+ 
 const DAYS = [
 /* W1 */
 {date:'2026-06-05', dow:'Vie', week:0, focus:'Valoración · T1 + T2 (renta fija)', note:'Hoy · hasta las 19:00, luego Segovia con Rocío (fiesta militar de Bonelli)', tag:'short', blocks:[
@@ -505,30 +505,30 @@ const DAYS = [
   {info:'cumple', t:'14:00', x:'¡Fin de exámenes! 🎉'}
 ]}
 ];
-
+ 
 const WEEK_LABELS = [
   {h:'Semana 1', r:'5 – 7 junio'},
   {h:'Semana 2', r:'8 – 13 junio'},
   {h:'Semana 3', r:'14 – 21 junio'},
   {h:'Semana 4', r:'22 – 29 junio'}
 ];
-
+ 
 const STORE_KEY = 'plan-extraordinaria-junio-2026-v1';
 let state = {};
 try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ state = {}; }
 function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
-
+ 
 const todayISO = new Date().toISOString().slice(0,10);
 const CHECK_SVG = '<svg viewBox="0 0 24 24"><polyline points="5 13 10 18 20 6"/></svg>';
-
+ 
 function studyCount(day){ return day.blocks.filter(b=>b.s).length; }
 function doneCount(day,di){ return day.blocks.filter((b,bi)=>b.s && state[di+'-'+bi]).length; }
-
+ 
 function render(){
   const root = document.getElementById('planRoot');
   root.innerHTML = '';
   let curWeek = -1, weekEl = null;
-
+ 
   DAYS.forEach((day,di)=>{
     if(day.week !== curWeek){
       curWeek = day.week;
@@ -539,12 +539,12 @@ function render(){
       root.appendChild(w);
       weekEl = w;
     }
-
+ 
     const total = studyCount(day);
     const done = doneCount(day,di);
     const pct = total ? Math.round(done/total*100) : 0;
     const isToday = day.date === todayISO;
-
+ 
     const card = document.createElement('article');
     card.className = 'day';
     card.dataset.di = di;
@@ -552,21 +552,21 @@ function render(){
     if(day.free) card.classList.add('free-day');
     if(day.exam) card.classList.add('exam-day');
     if(isToday){ card.classList.add('today','open'); }
-
+ 
     const d = parseInt(day.date.slice(8,10),10);
     let tagHtml = '';
     if(isToday) tagHtml = '<span class="tag today">Hoy</span>';
     else if(day.tag==='exam') tagHtml = '<span class="tag exam">Examen</span>';
     else if(day.tag==='free') tagHtml = '<span class="tag free">Libre</span>';
     else if(day.tag==='short') tagHtml = '<span class="tag short">Día corto</span>';
-
+ 
     const fullClass = (total && done===total) ? ' full' : '';
     const progHtml = day.free ? '' :
       `<div class="day-prog">
          <div class="pct${fullClass}">${total?done+'/'+total:'—'}</div>
          <div class="mini-track"><div class="mini-fill${fullClass}" style="width:${pct}%"></div></div>
        </div>`;
-
+ 
     card.innerHTML = `
       <div class="day-head">
         <div class="date-badge"><div class="d">${d}</div><div class="dow">${day.dow}</div></div>
@@ -577,7 +577,7 @@ function render(){
         ${progHtml}
         ${day.free?'':'<div class="chev">▾</div>'}
       </div>`;
-
+ 
     if(day.free){
       const body = document.createElement('div');
       body.className = 'free-body';
@@ -586,10 +586,10 @@ function render(){
       weekEl.appendChild(card);
       return;
     }
-
+ 
     const body = document.createElement('div');
     body.className = 'day-body';
-
+ 
     [
       {t:'07:30', ic:'⏰', x:'Despertar'},
       {t:'07:45–08:00', ic:'🐕', x:'Pasear a los perros'},
@@ -600,7 +600,7 @@ function render(){
       row.innerHTML=`<span class="info-time">${r.t}</span><span class="ic">${r.ic}</span><span class="it">${r.x}</span>`;
       body.appendChild(row);
     });
-
+ 
     day.blocks.forEach((b,bi)=>{
       if(b.s){
         const key = di+'-'+bi;
@@ -629,7 +629,7 @@ function render(){
         body.appendChild(row);
       }
     });
-
+ 
     if(total){
       const allDone = done===total;
       const mark = document.createElement('button');
@@ -641,16 +641,16 @@ function render(){
       };
       body.appendChild(mark);
     }
-
+ 
     card.appendChild(body);
     weekEl.appendChild(card);
   });
-
+ 
   bindToggles();
   applyFilter();
   updateStats();
 }
-
+ 
 function bindToggles(){
   document.querySelectorAll('.day-head').forEach(h=>{
     h.addEventListener('click',e=>{
@@ -668,7 +668,7 @@ function bindToggles(){
     c.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}});
   });
 }
-
+ 
 let activeFilter='all';
 function applyFilter(){
   document.querySelectorAll('.day').forEach(card=>{
@@ -682,7 +682,7 @@ function applyFilter(){
     w.style.display = anyVisible ? '' : 'none';
   });
 }
-
+ 
 function updateStats(){
   let totalBlocks=0, doneBlocks=0, fullDays=0, plannedDays=0;
   DAYS.forEach((day,di)=>{
@@ -698,9 +698,9 @@ function updateStats(){
   document.getElementById('stPct').textContent = pct;
   document.getElementById('globalFill').style.width = pct+'%';
 }
-
+ 
 const PLAN_T0 = new Date('2026-06-05T00:00:00').getTime();
-
+ 
 function renderExamChips(){
   const wrap=document.getElementById('examChips');
   wrap.innerHTML = EXAMS.map((ex,i)=>{
@@ -722,7 +722,7 @@ function renderExamChips(){
   }).join('');
   tickCountdowns();
 }
-
+ 
 const _prev = {};
 function setNum(id, val){
   const el=document.getElementById(id);
@@ -732,7 +732,7 @@ function setNum(id, val){
   el.textContent=v;
   el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
 }
-
+ 
 function tickCountdowns(){
   const now=Date.now();
   EXAMS.forEach((ex,i)=>{
@@ -742,7 +742,7 @@ function tickCountdowns(){
     const start=new Date(ex.start).getTime();
     const end=new Date(ex.end).getTime();
     let diff=start-now;
-
+ 
     if(diff<=0){
       chip.classList.remove('soon');
       if(now<end){
@@ -752,9 +752,9 @@ function tickCountdowns(){
       }
       return;
     }
-
+ 
     if(_prev[i]==='live'||_prev[i]==='fin'){ _prev[i]=null; renderExamChips(); return; }
-
+ 
     const d=Math.floor(diff/86400000); diff-=d*86400000;
     const h=Math.floor(diff/3600000); diff-=h*3600000;
     const m=Math.floor(diff/60000); diff-=m*60000;
@@ -764,15 +764,15 @@ function tickCountdowns(){
     setNum('cd-'+i+'-h', pad(h));
     setNum('cd-'+i+'-m', pad(m));
     setNum('cd-'+i+'-s', pad(s));
-
+ 
     const total=start-PLAN_T0;
     const pct=total>0 ? Math.max(0,Math.min(100,((now-PLAN_T0)/total)*100)) : 0;
     const bar=document.getElementById('cd-'+i+'-p'); if(bar) bar.style.width=pct+'%';
-
+ 
     chip.classList.toggle('soon', (start-now) < 24*3600*1000);
   });
 }
-
+ 
 document.querySelectorAll('.seg button').forEach(b=>{
   b.addEventListener('click',()=>{
     document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));
@@ -781,7 +781,7 @@ document.querySelectorAll('.seg button').forEach(b=>{
     applyFilter();
   });
 });
-
+ 
 const toggleAllBtn=document.getElementById('toggleAll');
 let allOpen=false;
 toggleAllBtn.addEventListener('click',()=>{
@@ -789,17 +789,17 @@ toggleAllBtn.addEventListener('click',()=>{
   document.querySelectorAll('.day').forEach(d=>{ if(!d.classList.contains('free-day')) d.classList.toggle('open',allOpen); });
   toggleAllBtn.textContent = allOpen ? 'Colapsar todo' : 'Expandir todo';
 });
-
+ 
 document.getElementById('resetBtn').addEventListener('click',()=>{
   if(confirm('¿Borrar todo el progreso marcado? Esta acción no se puede deshacer.')){
     state={}; save(); render();
   }
 });
-
+ 
 renderExamChips();
 setInterval(tickCountdowns, 1000);
 render();
-
+ 
 // scroll to today on load
 window.addEventListener('load',()=>{
   const t=document.querySelector('.day.today');
